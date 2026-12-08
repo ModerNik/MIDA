@@ -217,7 +217,8 @@ public struct SMapTerrainResource
 /// <summary>
 /// Terrain _tag.
 /// </summary>
-[SchemaStruct(TigerStrategy.MARATHON, "80808567", 0xB0)]
+// Game build 26.12.02: fields from MeshGroups on moved -8; size 0xB0 -> 0xA8.
+[SchemaStruct(TigerStrategy.MARATHON, "80808567", 0xA8)]
 public struct STerrain
 {
     public long FileSize;
@@ -226,7 +227,7 @@ public struct STerrain
     public Vector4 Unk20;
     public Vector4 Unk30;
 
-    [SchemaField(0x50, TigerStrategy.MARATHON)]
+    [SchemaField(0x48, TigerStrategy.MARATHON)]
     public DynamicArray<SMeshGroup> MeshGroups;
 
     public VertexBuffer Vertices1;
@@ -235,7 +236,7 @@ public struct STerrain
     public Material Unk6C;
     public Material Unk70;
 
-    [SchemaField(0x78, TigerStrategy.MARATHON)]
+    [SchemaField(0x70, TigerStrategy.MARATHON)]
     public DynamicArray<STerrainPart> StaticParts;
     public VertexBuffer Vertices3;
     public VertexBuffer Vertices4;

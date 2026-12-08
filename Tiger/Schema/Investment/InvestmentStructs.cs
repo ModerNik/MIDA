@@ -257,7 +257,8 @@ public struct SF46E8080
     public Tag<SInventoryItemStrings> StringContainer;
 }
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x80806EF6, 0x130)]
+// Game build 26.12.02 inserted 8 bytes between 0x28 and 0x80: every field from Unk68 on moved +8.
+[SchemaStruct(TigerStrategy.MARATHON, 0x80806EF6, 0x138)]
 public struct SInventoryItemStrings
 {
     public long FileSize;
@@ -270,42 +271,42 @@ public struct SInventoryItemStrings
     public ResourcePointer Unk20;  // 4D6F8080
     [SchemaField(0x28, TigerStrategy.MARATHON)]
     public ResourcePointer Unk28;  // 4C6F8080
-    [SchemaField(0x68, TigerStrategy.MARATHON)]
+    [SchemaField(0x70, TigerStrategy.MARATHON)]
     public ResourcePointer Unk68;  // 306F8080
-    [SchemaField(0x80, TigerStrategy.MARATHON)]
+    [SchemaField(0x88, TigerStrategy.MARATHON)]
     public ResourcePointer Unk80;  // B9308080
-    [SchemaField(0x90, TigerStrategy.MARATHON)]
-    public ResourcePointer Unk90;  // 742C8080
     [SchemaField(0x98, TigerStrategy.MARATHON)]
-    public ResourcePointer Unk98;  // 546F8080
+    public ResourcePointer Unk90;  // 742C8080
     [SchemaField(0xA0, TigerStrategy.MARATHON)]
+    public ResourcePointer Unk98;  // 546F8080
+    [SchemaField(0xA8, TigerStrategy.MARATHON)]
     public ResourcePointer UnkA0;  // 1D328080
-    [SchemaField(0xB0, TigerStrategy.MARATHON)]
+    [SchemaField(0xB8, TigerStrategy.MARATHON)]
     public ResourcePointer UnkB0;  // 752C8080
 
-    [SchemaField(0xB8, TigerStrategy.MARATHON)]
+    [SchemaField(0xC0, TigerStrategy.MARATHON)]
     public short IconIndex;
     public short UnkB2;
 
-    [SchemaField(0xBC, TigerStrategy.MARATHON)]
+    [SchemaField(0xC4, TigerStrategy.MARATHON)]
     public StringIndexReference ItemName;
 
-    [SchemaField(0xC4, TigerStrategy.MARATHON)]
+    [SchemaField(0xCC, TigerStrategy.MARATHON)]
     public StringIndexReference ItemTypeGlyph;
 
-    [SchemaField(0xD0, TigerStrategy.MARATHON)]
+    [SchemaField(0xD8, TigerStrategy.MARATHON)]
     public StringIndexReference ItemType;
 
-    [SchemaField(0xD8, TigerStrategy.MARATHON)]
+    [SchemaField(0xE0, TigerStrategy.MARATHON)]
     public StringIndexReference ItemDescription;
 
-    [SchemaField(0xE0, TigerStrategy.MARATHON)]
+    [SchemaField(0xE8, TigerStrategy.MARATHON)]
     public StringIndexReference UnkE0;
 
-    [SchemaField(0xE8, TigerStrategy.MARATHON)]
+    [SchemaField(0xF0, TigerStrategy.MARATHON)]
     public StringIndexReference UnkE8; // Same as description?
 
-    [SchemaField(0xF0, TigerStrategy.MARATHON)]
+    [SchemaField(0xF8, TigerStrategy.MARATHON)]
     public DynamicArrayUnloaded<SB0718080> UnkF0;
 
     public TigerHash Unk100;

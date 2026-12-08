@@ -201,13 +201,12 @@ public struct SBA6C8080
     public Vector4 Unk40;
 }
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x8080858B, 0x20)]
+// Game build 26.12.02 dropped UnkC/Unk10; the tag references moved to 0xC; size 0x20 -> 0x18.
+[SchemaStruct(TigerStrategy.MARATHON, 0x8080858B, 0x18)]
 public struct S8080858B
 {
     public ulong Size;
     public TigerHash Unk08;
-    public TigerHash UnkC;
-    public int Unk10;
     public Tag<S80808586> Unk14;
     public VertexBuffer InstanceBuffer;
     [NoLoad]

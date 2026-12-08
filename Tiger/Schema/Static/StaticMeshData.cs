@@ -135,7 +135,7 @@ namespace Tiger.Schema.Static.MARATHON
         public Blob GetTransformsBlob()
         {
             using TigerReader reader = GetReader();
-            reader.Seek(0x40, SeekOrigin.Begin);
+            reader.Seek(0x50, SeekOrigin.Begin);
             return new Blob(reader.ReadBytes(0x20));
         }
     }

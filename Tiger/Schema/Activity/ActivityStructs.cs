@@ -4,7 +4,8 @@ using Tiger.Schema.Strings;
 
 namespace Tiger.Schema.Activity.MARATHON;
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x8080B386, 0x78)] // 86B38080
+// Game build 26.12.02 grew this 0x78 -> 0x88: Unk50 and everything after moved +0x10.
+[SchemaStruct(TigerStrategy.MARATHON, 0x8080B386, 0x88)] // 86B38080
 public struct SActivity
 {
     public long FileSize;
@@ -21,13 +22,14 @@ public struct SActivity
 
     [SchemaField(0x40, TigerStrategy.MARATHON)]
     public DynamicArray<S80808926> Unk40; // unsure if exists in marathon atm
+    [SchemaField(0x60, TigerStrategy.MARATHON)]
     public DynamicArray<S8080AB3E> Unk50;
 
-    [SchemaField(0x60, TigerStrategy.MARATHON)]
+    [SchemaField(0x70, TigerStrategy.MARATHON)]
     public TigerHash Unk60;
     public FileHash Unk64;  // an entity thing
 
-    [SchemaField(0x68, TigerStrategy.MARATHON, Tag64 = true)]
+    [SchemaField(0x78, TigerStrategy.MARATHON, Tag64 = true)]
     public Tag AmbientActivity;
 }
 

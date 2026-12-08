@@ -249,10 +249,11 @@ public struct SEntityModelMesh
     ///     - Start = part_range_per_render_stage[stage]
     ///     - End = part_range_per_render_stage[stage + 1]
 
-    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 26)] // ArraySizeConst being the number of elements
+    // Game build 26.12.02 added a 26th render stage (after DepthPrepass); struct size stayed 0x88.
+    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 27)] // ArraySizeConst being the number of elements
     public short[] PartRangePerRenderStage;
 
-    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 25)]
+    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 26)]
     public byte[] InputLayoutPerRenderStage;
 
     public Range GetRangeForStage(int stage)

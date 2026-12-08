@@ -1,4 +1,4 @@
-﻿using Tiger.Schema.Model;
+using Tiger.Schema.Model;
 using Tiger.Schema.Shaders;
 
 namespace Tiger.Schema.Static;
@@ -40,15 +40,17 @@ public struct SStaticMeshDecal
     }
 }
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x80808620, 0x60)]
+[SchemaStruct(TigerStrategy.MARATHON, 0x80808620, 0x70)]
 public struct SStaticMeshData
 {
     public long FileSize;
     public DynamicArray<SStaticMeshMaterialAssignment> MaterialAssignments;
+    // Game build 26.12.02 inserted 0x18 bytes here; struct grew 0x60 -> 0x70.
+    [SchemaField(0x30, TigerStrategy.MARATHON)]
     public DynamicArray<SStaticMeshPart> Parts;
     public DynamicArray<SStaticMeshBuffers> Meshes;
 
-    [SchemaField(0x40, TigerStrategy.MARATHON)]
+    [SchemaField(0x50, TigerStrategy.MARATHON)]
     public Vector4 ModelTransform;
     public float TexcoordScale;
     public Vector2 TexcoordTranslation;

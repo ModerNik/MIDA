@@ -700,7 +700,7 @@ public partial class TagListView : UserControl
                 _allTagItems.Add(new TagItem
                 {
                     Hash = destinationGlobalTagBag.DestinationGlobalTagBag,
-                    Name = destinationGlobalTagBag.DestinationGlobalTagBagName,
+                    Name = GlobalStrings.Get().GetString(destinationGlobalTagBag.DestinationGlobalTagBagName),
                     Subname = $"{Helpers.GetReadableSize(destinationGlobalTagBag.DestinationGlobalTagBag.GetFileMetadata().Size)}",
                     TagType = ETagListType.DestinationGlobalTagBag
                 });

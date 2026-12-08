@@ -156,14 +156,6 @@ public partial class GeneralConfigView : UserControl
         blendAddon.ChangeButton.Click += BlenderAddonPath_OnClick;
         MiscConfigPanel.Children.Add(blendAddon);
 
-        ConfigSettingToggleControl disBg = new();
-        disBg.SettingName = "Animated Background";
-        disBg.SettingLabel = "Requires a restart to take effect.";
-        bVal = _config.GetAnimatedBackground();
-        disBg.SettingValue = bVal.ToString();
-        disBg.ChangeButton.Click += AnimatedBackground_OnClick;
-        MiscConfigPanel.Children.Add(disBg);
-
         //ConfigSettingToggleControl disME = new();
         //disME.SettingName = "Motion Effects";
         //disME.SettingLabel = "Enables a fake parallax effect when moving the mouse in menus.";
@@ -345,12 +337,6 @@ public partial class GeneralConfigView : UserControl
         _config.SetCurrentStrategy(targetStrategy);
         Strategy.SetStrategy(targetStrategy);
 
-        PopulateConfigPanel();
-    }
-
-    private void AnimatedBackground_OnClick(object sender, RoutedEventArgs e)
-    {
-        _config.SetAnimatedBackground(!_config.GetAnimatedBackground());
         PopulateConfigPanel();
     }
 

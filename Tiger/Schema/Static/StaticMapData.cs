@@ -153,20 +153,22 @@ public struct SStaticMeshInstanceMap
 /// <summary>
 /// The very top reference for all map-related things.
 /// </summary>
-[SchemaStruct(TigerStrategy.MARATHON, "8080AB27", 0x6C)]
+// Game build 26.12.02: ChildMapReference became a 64-bit tag and later fields moved; size 0x6C -> 0x78.
+[SchemaStruct(TigerStrategy.MARATHON, "8080AB27", 0x78)]
 public struct SBubbleParent
 {
     public long FileSize;
+    [SchemaField(0x8, TigerStrategy.MARATHON, Tag64 = true)]
     public Tag<SBubbleDefinition> ChildMapReference;
 
-    [SchemaField(0x18, TigerStrategy.MARATHON)]
+    [SchemaField(0x20, TigerStrategy.MARATHON)]
     public StringHash MapName;
     public int Unk1C;
 
-    [SchemaField(0x40, TigerStrategy.MARATHON)]
+    [SchemaField(0x48, TigerStrategy.MARATHON)]
     public DynamicArray<SB2B08080> Unk40;
 
-    [SchemaField(TigerStrategy.MARATHON, Tag64 = true)]
+    [SchemaField(0x68, TigerStrategy.MARATHON, Tag64 = true)]
     public Tag Unk50;  // some kind of parent thing, very strange weird idk
 
 }

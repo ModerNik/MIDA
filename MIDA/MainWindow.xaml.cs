@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -33,7 +33,6 @@ public partial class MainWindow
     public FileVersionInfo GameInfo = null;
 
     public static MainWindow Current;
-    public Spinner2 Spinner;
     public Tooltip2 _ToolTip => ToolTip;
     public TabControl _MainTabControl => MainTabControl;
 
@@ -94,16 +93,6 @@ public partial class MainWindow
         };
 
         InitialiseSubsystems();
-
-        if (ConfigSubsystem.Get().GetAnimatedBackground())
-        {
-            if (Spinner is null)
-                Spinner = new Spinner2((int)Width, (int)Height);
-
-            SpinnerContainer.Children.Add(Spinner);
-        }
-        else
-            SpinnerContainer.Visibility = Visibility.Collapsed;
 
         _logView = new LogView();
         LogHandler.Initialise(_logView);
@@ -503,31 +492,7 @@ public partial class MainWindow
         if (e.Source is TabControl tabControl)
         {
             if (tabControl.SelectedItem is TabItem selectedTab)
-            {
                 CurrentTab = selectedTab;
-                switch (selectedTab.Content)
-                {
-                    case null: // bug, first time start up
-                        if (Spinner is not null)
-                            Spinner.PositionScale = new(2, 2, -1, -1);
-                        break;
-                    case MainMenuView:
-                        UIHelper.AnimateFade(SpinnerContainer, 0.1f, 1.0f, 0.5f);
-                        if (Spinner is not null)
-                            Spinner.PositionScale = new(2, 2, -1, -1);
-                        break;
-                    case ConfigView:
-                        if (Spinner is not null)
-                            Spinner.PositionScale = new(4f, 4f, -3.6f, -3.3f);
-                        UIHelper.AnimateFade(SpinnerContainer, 0.1f, 1f, 1);
-                        break;
-                    default:
-                        if (Spinner is not null)
-                            Spinner.PositionScale = new(100f, 100f, -100f, -100f); // Setting all to 0 has bad side effects
-                        UIHelper.AnimateFade(SpinnerContainer, 0.1f, 1f, 1);
-                        break;
-                }
-            }
         }
     }
 

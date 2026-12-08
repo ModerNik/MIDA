@@ -376,12 +376,12 @@ public struct S8080AB5F
     public DynamicArray<S8080AB61> DestinationGlobalTagBags;
 }
 
-[SchemaStruct(0x8080AB61, 0x10)]
+// Game build 26.12.02 shrank this to 8 bytes: the name string pointer became a location string hash.
+[SchemaStruct(0x8080AB61, 0x8)]
 public struct S8080AB61
 {
     public FileHash DestinationGlobalTagBag;
-    [SchemaField(0x8)]
-    public StringPointer DestinationGlobalTagBagName;
+    public StringHash DestinationGlobalTagBagName;
 }
 
 #endregion
@@ -482,7 +482,8 @@ public struct S808040D4 // what the fuck.
 
 #endregion
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x80807F3C, 0x1F0)] // 3C7F8080
+// Game build 26.12.02: texture block moved (textures now 0x1D0/0x1D8, colour tag 0x1CC); size 0x1F0 -> 0x210.
+[SchemaStruct(TigerStrategy.MARATHON, 0x80807F3C, 0x210)] // 3C7F8080
 public struct SMapCubemapResource // Dataresource for cubemaps
 {
     [SchemaField(0x20)]
@@ -495,12 +496,14 @@ public struct SMapCubemapResource // Dataresource for cubemaps
     [SchemaField(0x110, TigerStrategy.MARATHON)]
     public Vector4 CubemapRotation;
 
-    [SchemaField(0x1C8, TigerStrategy.MARATHON)]
-    public Texture CubemapTexture;
+    [SchemaField(0x1CC, TigerStrategy.MARATHON)]
+    public Tag Unk1D4; // 80807F5B, seems to hold colors?
 
     [SchemaField(0x1D0, TigerStrategy.MARATHON)]
+    public Texture CubemapTexture;
+
+    [SchemaField(0x1D8, TigerStrategy.MARATHON)]
     public Texture CubemapIBLTexture; //Sometype of reflection tint texture idk
-    public Tag Unk1D4; // 80807F5B, seems to hold colors?
 }
 
 [SchemaStruct(TigerStrategy.MARATHON, 0x8080B1A5, 0x190)] // A5B18080

@@ -137,13 +137,5 @@
                     Grid.RowSpan="2" />
             </Grid>
         </Viewbox>
-
-        <Grid
-            x:Name="SpinnerContainer"
-            Grid.RowSpan="2"
-            Panel.ZIndex="0"
-            Background="Transparent"
-            Opacity="1"
-            Visibility="Visible" />
     </Grid>
 </Window>

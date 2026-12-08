@@ -17,7 +17,6 @@ public class CommonSettings
     public TextureExportFormat OutputTextureFormat { get; set; } = TextureExportFormat.PNG;
     public string ExportPath { get; set; } = "";
     public bool SingleFolderMapAssetsEnabled { get; set; } = false;
-    public bool AnimatedBackground { get; set; } = true;
     public bool MotionEffects { get; set; } = false; // Marathon doesnt have this effect
     public bool SaveShaderHLSL { get; set; } = false; // Experimental due to DX12
     public bool SaveEquirectCubemaps { get; set; } = false;
@@ -204,17 +203,6 @@ public class ConfigSubsystem : Subsystem<ConfigSubsystem>
     }
 
     #endregion
-
-    public void SetAnimatedBackground(bool bg)
-    {
-        _settings.Common.AnimatedBackground = bg;
-        Save();
-    }
-
-    public bool GetAnimatedBackground()
-    {
-        return _settings.Common.AnimatedBackground;
-    }
 
     public void SetMotionEffects(bool b)
     {

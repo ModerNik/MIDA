@@ -135,15 +135,19 @@ public enum DestinyScreenStyle : uint
 // But the jist is: Check item traits for specific runner trait, use switch case on trait to assign skeleton, use fallback skeleton if needed.
 public enum MarathonRunnerSkeletons : ulong
 {
-    Fallback = 0x8DDA553076230000,
-    Assassin = 0xABC870A8F81B0000,
-    Vandal = 0x4AFC3704E4950000,
-    Thief = 0xC5A6C9AAAFF10000,
-    Recon = 0xF7E72E9A9F3B0000,
-    Destroyer = 0x67205CC6EE910000,
-    Triage = 0x93096938BDB50000,
-    Rook = 0x4835203BF39F0000,
-    Sentinel = 0xFE47F1ACF93D0000
+    // Game build 26.12.02 dropped the old 64-bit tags. Each value below is the smallest skeleton whose bones
+    // match the runner's skin weights (bone count == highest bone index used + 1). Rook, Assassin and Sentinel
+    // skins only use the shared 81-bone base, so they get the same skeleton.
+    Fallback = 0x3BC7F7ED95FF0000,  // 80AA3B75, 81 bones
+    Assassin = 0x3BC7F7ED95FF0000,  // 80AA3B75
+    Vandal = 0xD539CB3317D30000,    // 80AA4819, 103 bones
+    Thief = 0xC9099040B5C20000,     // 80AA7041, 88 bones
+    Recon = 0x74EA1E88C0B90000,     // 80AA73FB, 88 bones
+    Destroyer = 0xB8173FA767B20000, // 80AA7213, 105 bones
+    Triage = 0x9F5D3F803D230000,    // 80AA5139, 85 bones
+    Rook = 0x3BC7F7ED95FF0000,      // 80AA3B75
+    Sentinel = 0x3BC7F7ED95FF0000,  // 80AA3B75
+    Bishop = 0xF11630D6EF770000     // 80AA5135, 96 bones
 }
 
 public enum MarathonItemType
@@ -209,6 +213,8 @@ public enum MarathonTraitID : uint
     _B4C1FB0C = 3032611596,
     [MarathonItem("Runner: Sentinel", "", MarathonItemType.Runner)]
     _F7DA4517 = 4158276887,
+    [MarathonItem("Runner: Bishop", "", MarathonItemType.Runner)]
+    _B95390 = 12145552,
 
     item_type_weapon = 4021177463,
     [MarathonItem("Hybrid Weapon", "", MarathonItemType.Weapon)]

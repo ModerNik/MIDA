@@ -63,6 +63,16 @@ public partial class MainMenuView : UserControl
         _mainWindow.SetNewestTabSelected();
     }
 
+    private async void RunnersViewButton_OnClick(object sender, RoutedEventArgs e)
+    {
+        await LoadInvestment();
+
+        GearView runnersView = new GearView { RunnersOnly = true };
+        runnersView.LoadContent();
+        _mainWindow.MakeNewTab("RUNNERS", runnersView);
+        _mainWindow.SetNewestTabSelected();
+    }
+
     private void NamedEntitiesBagsViewButton_OnClick(object sender, RoutedEventArgs e)
     {
         TagListViewerView tagListView = new TagListViewerView();

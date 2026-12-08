@@ -64,6 +64,9 @@ public partial class GearView : UserControl, INotifyPropertyChanged
     private MarathonTierType? RarityFilter = null;
     private MarathonTraitID? ReleaseFilter = null;
 
+    // Runner shells only, grouped by runner (set before LoadContent)
+    public bool RunnersOnly { get; set; } = false;
+
     // Attachment related
     private Dictionary<uint, WeaponAttachmentSelection> _cachedAttachments = new();
 
@@ -205,9 +208,9 @@ public partial class GearView : UserControl, INotifyPropertyChanged
 
         await Parallel.ForEachAsync(inventoryItems, async (item, ct) =>
         {
-            if (ShouldAddToList(item) && item.Name != string.Empty)
+            if (ShouldAddToList(item) && item.Name != string.Empty && (!RunnersOnly || item.IsRunner))
             {
-                if (!item.ItemTraits.Any() || item.ItemTraits.Contains(MarathonTraitID.item_other))
+                if (!RunnersOnly && (!item.ItemTraits.Any() || item.ItemTraits.Contains(MarathonTraitID.item_other)))
                 {
                     if (!SortedItems.ContainsKey(MarathonTraitID.item_other))
                         SortedItems[MarathonTraitID.item_other] = new List<InventoryItem>();
@@ -218,6 +221,8 @@ public partial class GearView : UserControl, INotifyPropertyChanged
                 foreach (var trait in item.ItemTraits)
                 {
                     var _trait = trait;
+                    if (RunnersOnly && _trait.GetTraitType() != MarathonItemType.Runner)
+                        continue;
                     if (!SortedItems.ContainsKey(_trait))
                         SortedItems[_trait] = new List<InventoryItem>();
 

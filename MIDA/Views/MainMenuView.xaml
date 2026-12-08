@@ -133,6 +133,24 @@
                         </Button>
 
                         <Button
+                            x:Name="RunnersButton"
+                            Margin="10"
+                            Click="RunnersViewButton_OnClick"
+                            Style="{DynamicResource MarathonStyleButton}">
+                            <local:GenericTooltipProperties.TooltipData>
+                                <local:GenericTooltip Name="RUNNERS" Description="View and export runner shells with their textures and materials." />
+                            </local:GenericTooltipProperties.TooltipData>
+                            <Border>
+                                <TextBlock
+                                    Margin="10,10,50,10"
+                                    HorizontalAlignment="Left"
+                                    d:FontFamily="Marathon Shapiro 65 Wide"
+                                    FontFamily="{DynamicResource Marathon Shapiro}"
+                                    Text="RUNNERS" />
+                            </Border>
+                        </Button>
+
+                        <Button
                             x:Name="BagsButton"
                             Margin="10"
                             Click="NamedEntitiesBagsViewButton_OnClick"

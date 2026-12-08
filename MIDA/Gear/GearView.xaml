@@ -611,6 +611,11 @@
                         Focusable="False"
                         IsHitTestVisible="True"
                         Style="{StaticResource ButtonTransparent}">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Click="PreviewItem_Click" Header="Preview 3D model" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />

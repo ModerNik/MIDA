@@ -137,6 +137,25 @@ public partial class GeneralConfigView : UserControl
         MiscConfigPanel.Children.Add(cfe);
 
 
+        ConfigSettingToggleControl blendAuto = new();
+        blendAuto.SettingName = "Build .blend After Gear Export";
+        blendAuto.SettingLabel = "Runs Blender in the background with the Tiger Importer addon and saves a .blend in the export folder.";
+        blendAuto.SettingValue = _config.GetBlenderAutoImport().ToString();
+        blendAuto.ChangeButton.Click += BlenderAutoImport_OnClick;
+        MiscConfigPanel.Children.Add(blendAuto);
+
+        ConfigSettingControl blendExe = new();
+        blendExe.SettingName = "Blender Executable";
+        blendExe.SettingValue = _config.GetBlenderPath() == "" ? "Not Set" : _config.GetBlenderPath();
+        blendExe.ChangeButton.Click += BlenderPath_OnClick;
+        MiscConfigPanel.Children.Add(blendExe);
+
+        ConfigSettingControl blendAddon = new();
+        blendAddon.SettingName = "Tiger Importer Addon Folder";
+        blendAddon.SettingValue = _config.GetBlenderAddonPath() == "" ? "Not Set" : _config.GetBlenderAddonPath();
+        blendAddon.ChangeButton.Click += BlenderAddonPath_OnClick;
+        MiscConfigPanel.Children.Add(blendAddon);
+
         ConfigSettingToggleControl disBg = new();
         disBg.SettingName = "Animated Background";
         disBg.SettingLabel = "Requires a restart to take effect.";
@@ -344,6 +363,28 @@ public partial class GeneralConfigView : UserControl
     private void SaveShaderHLSL_OnClick(object sender, RoutedEventArgs e)
     {
         _config.SetSaveShaderHLSL(!_config.GetSaveShaderHLSL());
+        PopulateConfigPanel();
+    }
+
+    private void BlenderAutoImport_OnClick(object sender, RoutedEventArgs e)
+    {
+        _config.SetBlenderAutoImport(!_config.GetBlenderAutoImport());
+        PopulateConfigPanel();
+    }
+
+    private void BlenderPath_OnClick(object sender, RoutedEventArgs e)
+    {
+        using var dialog = new System.Windows.Forms.OpenFileDialog { Title = "Select blender.exe", Filter = "Blender|blender.exe|Executables|*.exe" };
+        if (dialog.ShowDialog() == DialogResult.OK)
+            _config.SetBlenderPath(dialog.FileName);
+        PopulateConfigPanel();
+    }
+
+    private void BlenderAddonPath_OnClick(object sender, RoutedEventArgs e)
+    {
+        using var dialog = new System.Windows.Forms.FolderBrowserDialog { Description = "Select the Tiger Importer addon folder (repo root or the package folder)" };
+        if (dialog.ShowDialog() == DialogResult.OK)
+            _config.SetBlenderAddonPath(dialog.SelectedPath);
         PopulateConfigPanel();
     }
 

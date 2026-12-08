@@ -22,6 +22,9 @@ public class CommonSettings
     public bool SaveShaderHLSL { get; set; } = false; // Experimental due to DX12
     public bool SaveEquirectCubemaps { get; set; } = false;
     public bool AcceptedAgreement { get; set; } = false;
+    public bool BlenderAutoImport { get; set; } = false;
+    public string BlenderPath { get; set; } = "";
+    public string BlenderAddonPath { get; set; } = "";
 }
 
 // class TypeExtensions
@@ -248,6 +251,34 @@ public class ConfigSubsystem : Subsystem<ConfigSubsystem>
     {
         return _settings.Common.SaveEquirectCubemaps;
     }
+
+    #region blender
+
+    public bool GetBlenderAutoImport() => _settings.Common.BlenderAutoImport;
+
+    public void SetBlenderAutoImport(bool val)
+    {
+        _settings.Common.BlenderAutoImport = val;
+        Save();
+    }
+
+    public string GetBlenderPath() => _settings.Common.BlenderPath;
+
+    public void SetBlenderPath(string path)
+    {
+        _settings.Common.BlenderPath = path;
+        Save();
+    }
+
+    public string GetBlenderAddonPath() => _settings.Common.BlenderAddonPath;
+
+    public void SetBlenderAddonPath(string path)
+    {
+        _settings.Common.BlenderAddonPath = path;
+        Save();
+    }
+
+    #endregion
 
     private string _configFilePath = "./config.json";
     // private Dictionary<string, dynamic?> _settings;

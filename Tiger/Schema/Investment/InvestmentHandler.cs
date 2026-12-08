@@ -895,20 +895,9 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
     #endregion
 
 
-    public static void ExportInventoryItem(InventoryItem item,
-        string savePath,
-        bool aggregateOutput = false,
-        Dictionary<MarathonAttachmentType, InventoryItem> overrideAttachments = null)
+    // Pattern entities plus (for runners) the runner skeleton entity, and the skeleton weighted meshes bind to
+    private static List<Entity.Entity> GetItemEntities(InventoryItem item, out EntitySkeleton overrideSkeleton, out Entity.Entity patternEnt)
     {
-        Log.Debug($"Begin export on {item.Name} ({item.ApiHash})");
-        ConfigSubsystem config = ConfigSubsystem.Get();
-        string name = Helpers.SanitizeString(item.Name);
-        if (!aggregateOutput)
-            savePath = config.GetExportSavePath() + $"/{name}";
-
-        Directory.CreateDirectory(savePath);
-        Directory.CreateDirectory($"{savePath}/Textures");
-
         // custom skeleton assignment, i currently have no idea how/where Runner skeletons are assigned
         var skeleHash = MarathonRunnerSkeletons.Fallback;
         bool isRunner = false;
@@ -950,10 +939,10 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
 
         List<Entity.Entity> entities = new();
         Entity.Entity skele = FileResourcer.Get().GetFile<Entity.Entity>(new FileHash(Hash64Map.Get().GetHash32Checked((ulong)skeleHash))); // 64 bit more permanent
-        EntitySkeleton overrideSkeleton = new EntitySkeleton(skele.Skeleton.Hash);
+        overrideSkeleton = new EntitySkeleton(skele.Skeleton.Hash);
 
         //var val = Investment.Get().GetPatternEntityFromHash(item.Parent != null ? item.Parent.TagData.InventoryItemHash : item.Item.TagData.InventoryItemHash);
-        var patternEnt = Investment.Get().GetPatternEntity(item.Parent != null ? item.Parent : item);
+        patternEnt = Investment.Get().GetPatternEntity(item.Parent != null ? item.Parent : item);
         if (patternEnt != null)
         {
             Log.Debug($"Pattern Ent {patternEnt.Hash} : {patternEnt.HasGeometry()}");
@@ -970,7 +959,44 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
         if (isRunner)
             entities.Add(skele);
 
-        //var entities2 = Investment.Get().GetEntitiesFromHash(item.TagData.InventoryItemHash);
+        return entities;
+    }
+
+    // The models a non-weapon item export draws, with the override skeleton already bound to weighted meshes
+    public static List<Entity.Entity> GetItemDisplayEntities(InventoryItem item, ExportDetailLevel detailLevel)
+    {
+        List<Entity.Entity> entities = GetItemEntities(item, out EntitySkeleton overrideSkeleton, out _);
+        var cosmeticEnt = Investment.Get().GetEntityFromCosmeticMap(item);
+        if (cosmeticEnt != null)
+        {
+            entities.Add(cosmeticEnt);
+            entities.AddRange(cosmeticEnt.GetEntityChildren());
+        }
+
+        entities.RemoveAll(x => x is null);
+        foreach (var entity in entities)
+        {
+            if (entity.Skeleton == null && overrideSkeleton != null && entity.Load(detailLevel).Any(x => x.VertexWeights.Any()))
+                entity.Skeleton = overrideSkeleton;
+        }
+        return entities;
+    }
+
+    public static void ExportInventoryItem(InventoryItem item,
+        string savePath,
+        bool aggregateOutput = false,
+        Dictionary<MarathonAttachmentType, InventoryItem> overrideAttachments = null)
+    {
+        Log.Debug($"Begin export on {item.Name} ({item.ApiHash})");
+        ConfigSubsystem config = ConfigSubsystem.Get();
+        string name = Helpers.SanitizeString(item.Name);
+        if (!aggregateOutput)
+            savePath = config.GetExportSavePath() + $"/{name}";
+
+        Directory.CreateDirectory(savePath);
+        Directory.CreateDirectory($"{savePath}/Textures");
+
+        List<Entity.Entity> entities = GetItemEntities(item, out EntitySkeleton overrideSkeleton, out Entity.Entity patternEnt);
         var cosmeticEnt = Investment.Get().GetEntityFromCosmeticMap(item);
 
         Log.Info($"Exporting investment item: {name}");

@@ -463,6 +463,7 @@ public partial class GearView : UserControl, INotifyPropertyChanged
         Task.Run(() =>
         {
             var dupNames = new HashSet<string>();
+            var exportedFolders = new List<(string dir, string name)>();
             SelectedItems.ToList().ForEach(item =>
             {
                 var curItem = item.Item;
@@ -485,6 +486,9 @@ public partial class GearView : UserControl, INotifyPropertyChanged
                     }
                     // if has a model
                     Investment.ExportInventoryItem(curItem, savePath, aggregateOutput, attachments);
+                    string itemName = Helpers.SanitizeString(curItem.Name);
+                    if (!aggregateOutput) // aggregate output shares one folder, built once below
+                        exportedFolders.Add(($"{config.GetExportSavePath()}/{itemName}", itemName));
                 }
                 //else if (curItem.IsShader)
                 //{
@@ -503,6 +507,14 @@ public partial class GearView : UserControl, INotifyPropertyChanged
                 }
                 MainWindow.Progress.CompleteStage();
             });
+
+            if (config.GetBlenderAutoImport())
+            {
+                if (aggregateOutput)
+                    exportedFolders.Add((savePath, Path.GetFileName(savePath)));
+                foreach (var (dir, name) in exportedFolders)
+                    Tiger.Exporters.BlenderImport.Run(dir, name); // logs its own errors
+            }
 
             Dispatcher.Invoke(() =>
             {
@@ -661,6 +673,33 @@ public partial class GearView : UserControl, INotifyPropertyChanged
         return newFolderPath;
     }
 
+    private void PreviewItem_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not GearViewItem apiItem)
+            return;
+
+        InventoryItem item = apiItem.Item;
+        if (item.IsWeapon || item.ItemTraits.Any(x => x.GetTraitType() == MarathonItemType.Sticker))
+        {
+            Log.Warning($"Preview only supports runner shells and wearables, not {item.Name}");
+            return;
+        }
+
+        try
+        {
+            var entities = Investment.GetItemDisplayEntities(item, Tiger.Schema.ExportDetailLevel.MostDetailed);
+            EntityView view = new EntityView();
+            view.ModelView.SetModelFunction(() => view.LoadEntities(entities, item.Name));
+            view.LoadEntities(entities, item.Name);
+            MainWindow.Current.MakeNewTab(item.Name, view);
+            MainWindow.Current.SetNewestTabSelected();
+        }
+        catch (System.Exception ex)
+        {
+            Log.Error($"Failed to preview {item.Name}: {ex}");
+        }
+    }
+
     private void HelpButton_Click(object sender, RoutedEventArgs e)
     {
         PopupBanner about = new()
@@ -672,6 +711,7 @@ public partial class GearView : UserControl, INotifyPropertyChanged
             Description =
             "• Use the search bar to look for specific items and/or the drop downs to filter them." +
             "\n• Clicking an items icon will add it to the export list on the right side." +
+            "\n• Right-click an item and choose Preview 3D model to view it with its rig (toggle Apply Texture / Show Skeleton at the top)." +
             "\n• You can Shift+Click page arrows to skip to the start/end of a category, or Ctrl+Click to skip 1/4." +
             "\n• Holding Shift before hovering over an item will show its hash next to its type.",
             Style = PopupBanner.PopupStyle.Information

@@ -18,6 +18,7 @@ public partial class EntityView : UserControl
     public FileHash Hash;
     private bool _isEntityModel = false;
     private MainViewModel MVM;
+    private List<Entity> _entities; // set when showing a pre-assembled set (runner preview)
 
     public EntityView()
     {
@@ -49,6 +50,22 @@ public partial class EntityView : UserControl
         MVM.SubTitle = $"{displayParts.Sum(p => p.BasePart.Indices.Count)} triangles";
 
         return true;
+    }
+
+    // Shows a set of entities together, e.g. a runner shell with its head and skeleton
+    public void LoadEntities(List<Entity> entities, string title)
+    {
+        _entities = entities;
+        SetupCheckboxHandlers();
+
+        if (MVM is null)
+            MVM = (MainViewModel)ModelView.UCModelView.Resources["MVM"];
+
+        MVM.Clear();
+        var displayParts = MakeEntityDisplayParts(entities, ModelView.GetSelectedLod());
+        MVM.SetChildren(displayParts);
+        MVM.Title = title;
+        MVM.SubTitle = $"{displayParts.Where(p => p.BasePart != null).Sum(p => p.BasePart.Indices.Count)} triangles";
     }
 
     public bool LoadEntityModel(FileHash entityModelHash)
@@ -111,6 +128,7 @@ public partial class EntityView : UserControl
         bool useTextures = ModelView.TextureCheckBox.IsChecked == true;
 
         ConcurrentBag<MainViewModel.DisplayPart> displayParts = new();
+        HashSet<FileHash> drawnSkeletons = new(); // entities sharing a skeleton draw it once
         foreach (Entity ent in entities)
         {
             var offsetTrans = Tiger.Schema.Vector3.Zero;
@@ -145,7 +163,7 @@ public partial class EntityView : UserControl
                 }
             }
 
-            if (ent.Skeleton != null && ModelView.SkeletonCheckBox.IsChecked == true)
+            if (ent.Skeleton != null && ModelView.SkeletonCheckBox.IsChecked == true && drawnSkeletons.Add(ent.Skeleton.Hash))
             {
                 MainViewModel.DisplayPart displayPart = new();
                 displayPart.BoneNodes = ent.Skeleton.GetBoneNodes();
@@ -203,6 +221,11 @@ public partial class EntityView : UserControl
         ModelView.SkeletonCheckBox.Unchecked += ReloadEntity;
     }
 
-    private void ReloadEntity(object sender, RoutedEventArgs e) =>
-        LoadEntity(Hash);
+    private void ReloadEntity(object sender, RoutedEventArgs e)
+    {
+        if (_entities != null)
+            LoadEntities(_entities, MVM.Title);
+        else
+            LoadEntity(Hash);
+    }
 }
